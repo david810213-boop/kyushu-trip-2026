@@ -829,7 +829,7 @@
        <div class="p-2.5 rounded-xl bg-akaushi/10 border border-akaushi/40 text-[11px] font-black text-akaushi"><i class="fa-solid fa-yen-sign"></i> 刷卡一律選「日圓 JPY」結帳，不要選台幣。回饋未扣海外交易手續費（多數卡 1.5%）。</div>
        <div id="cardScenes" class="grid grid-cols-1 gap-1.5"></div>
        <details class="group">
-         <summary class="list-none text-[11px] font-black text-ink cursor-pointer select-none flex items-center gap-1"><i class="fa-solid fa-chevron-right text-[9px] transition group-open:rotate-90"></i> 8 張卡 12 月回饋排行</summary>
+         <summary class="list-none text-[11px] font-black text-ink cursor-pointer select-none flex items-center gap-1"><i class="fa-solid fa-chevron-right text-[9px] transition group-open:rotate-90"></i> 9 張卡 12 月回饋排行</summary>
          <div id="cardRankList" class="space-y-1.5 mt-2"></div>
        </details>
        <details class="group p-2.5 rounded-xl bg-white border border-handBorder text-[10px] font-bold text-ink">
@@ -2361,6 +2361,7 @@
    const CARD_RANK = [
      { name: '中信 uniopen', rate: '11%', cond: '海外實體 3% 無上限＋8% 加碼（每月上限 500 元，約刷 NT$6,250），免登錄', until: '12/31', mtr: true },
      { name: '富邦 J 卡', rate: '6%', extra: 'Suica 儲值 10%', cond: '基本 3%（需自動扣繳或電子帳單）＋登錄加碼 3%（實體單筆滿 NT$1,000，Q4 上限 NT$1,000）；每月限量登錄：11 月到 11/30 23:59，錯過要等 12/20 起再登（Q4 消費都算）', until: '12/31', jcb: true },
+     { name: '聯邦 吉鶴卡', rate: '最高 5%', extra: '指定店再 +3%', cond: '日幣消費 2.5% 無上限；Apple Pay／Google Pay 實體店登錄 +1.5%（每月上限 NT$600），上月聯邦帳單滿 NT$3 萬再 +1%（每月上限 NT$200）；唐吉訶德、Bic、Yodobashi、AEON、三越、高島屋、7-11、全家、Lawson 免登錄再 +3%（活動期間上限 NT$600）；Suica 等交通卡登錄 +1.5%', until: '12/31' },
      { name: '中信 LINE Pay 卡', rate: '5%', cond: '2.8% 無上限＋2.2% 需每週二搶登錄（Q4 上限 450 點，約刷 NT$20,454）', until: '12/31' },
      { name: '玉山 Unicard', rate: '4.5%', cond: 'UP選（每月 149 點）4.5%／任意選 3.5%；需電子帳單＋玉山自扣', until: '12/31', mtr: true },
      { name: '台新 Richart', rate: '3.3%', cond: '切換「玩旅刷」且達 Level 2', until: '2027/3/31' },
@@ -2372,7 +2373,8 @@
    const CARD_SCENES = [
      ['fa-utensils', '餐廳', '富邦 J 卡 6%（單筆滿 NT$1,000）；先用 MyJapan+ App 查福岡指定餐廳，最高再回饋 30%（每卡上限 ¥5,000）'],
      ['fa-train-subway', 'Suica 儲值', '富邦 J 卡綁 Apple Pay 儲值 10%（單筆滿 NT$2,000 約 ¥9,400，Q4 上限 NT$200），儲太多用不完要斟酌'],
-     ['fa-bag-shopping', '一般購物', '先刷 uniopen 11% 到每月上限，再換富邦 J 6% → LINE Pay 5% → Unicard 4.5%'],
+     ['fa-bag-shopping', '一般購物', '先刷 uniopen 11% 到每月上限，再換富邦 J 6% → 吉鶴卡 Apple Pay 5% → LINE Pay 5% → Unicard 4.5%'],
+     ['fa-store', '唐吉訶德・Bic・超商', 'uniopen 額度用完後，改用吉鶴卡綁 Apple Pay：2.5%＋1.5%＋指定店 3% = 7%（上月聯邦帳單滿 NT$3 萬再 +1%）；指定店加碼上限 NT$600 用完後回到 4–5%'],
      ['fa-building', '岩田屋・大丸', '見下方各店推薦；百貨手續費 2.3%，同一天集中買']
    ];
 
