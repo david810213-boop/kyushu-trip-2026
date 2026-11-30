@@ -1495,7 +1495,8 @@
    }
 
    function subscribe() {
-     unsubs.push(onSnapshot(roomRef(), s => {
+     // includeMetadataChanges：資料沒變時也要收到「伺服器已確認」那次，舊房間的行程更新才會執行
+     unsubs.push(onSnapshot(roomRef(), { includeMetadataChanges: true }, s => {
        state.rate = s.data()?.exchangeRate || DEFAULT_RATE;
        state.spotsSeeded = !!s.data()?.spotsSeeded;
        seedSpotsIfNeeded(s);
