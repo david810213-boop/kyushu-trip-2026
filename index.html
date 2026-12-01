@@ -1801,7 +1801,7 @@
    const SPOT_ICONS = {
      '#sketch-torii': '⛩️ 神社・景點', '#sketch-castle': '🏯 城堡', '#sketch-onsen': '♨️ 溫泉',
      '#sketch-volcano': '🌋 自然景觀', '#sketch-ramen': '🍜 美食', '#sketch-bag': '🛍️ 購物',
-     '#sketch-car': '🚐 交通', '#sketch-plane': '✈️ 機場', '#sketch-kumamon': '🏨 住宿'
+     '#sketch-car': '🚐 交通', '#sketch-plane': '✈️ 機場', '#sketch-kumamon': '🏨 住宿', '#sketch-xmas': '🎄 聖誕市集'
    };
    let currentSpotId = null;
    let editingSpotId = null;
@@ -1893,7 +1893,11 @@
     { id: 'v4_d5_0', day: 5, time: '17:00', name: '熊本花畑廣場聖誕市集', tag: '聖誕市集', svg: '#sketch-xmas', desc: '12/2–12/25；平日 16:00–22:00。就在 OMO5 旁邊，入住後走過去即可，可順便吃晚餐。', addr: '熊本市中央區花畑町 7-7（花畑廣場）' },
     { id: 'v4_d7_0', day: 7, time: '11:00', name: '熊本站聖誕市集', tag: '聖誕市集', svg: '#sketch-xmas', desc: '熊本站白川口アミュひろば，11/20–12/25；週末 11:00–21:00（12/7、12/8 休）。逛完 AMU Plaza 直接走出站即可。', addr: '熊本市西區春日 2-7（熊本站白川口）' }
   ];
-  const SEED_VERSION = 4;
+  // 第 5 版：D3 早餐 炉端ノいとおかし（2026/12/1 查證）
+  const V5_SPOTS = [
+    { id: 'v5_d3_0', day: 3, time: '08:00', name: '炉端ノいとおかし', tag: '早餐', svg: '#sketch-ramen', desc: '爐端燒早餐，招牌「謹製 銀鮭定食」¥2,500（含稅）。營業 8:00–14:00，只能用 TableCheck 網路預約；全部吧台座位、限時 50 分鐘，準時入座，遲到 15 分鐘自動取消。上過電視很熱門，越早訂越好。六本松站走路約 3 分鐘，吃完搭七隈線到天神南約 6 分鐘。', addr: '福岡市中央區六本松 2-3-13', reserveUrl: 'https://www.tablecheck.com/robatano-itookashi/reserve' }
+  ];
+  const SEED_VERSION = 5;
 
    function builtinSpots() {
      return [
@@ -1901,7 +1905,8 @@
          d.spots.map((s, i) => ({ id: `d${day}_${i}`, day: Number(day), ...s, order: i, createdAtMs: 0 }))),
        ...V2_SPOTS.map((s, i) => ({ ...s, order: 100 + i, createdAtMs: 0 })),
        ...V3_SPOTS.map((s, i) => ({ ...s, order: 200 + i, createdAtMs: 0 })),
-      ...V4_SPOTS.map((s, i) => ({ ...s, order: 300 + i, createdAtMs: 0 }))
+      ...V4_SPOTS.map((s, i) => ({ ...s, order: 300 + i, createdAtMs: 0 })),
+      ...V5_SPOTS.map((s, i) => ({ ...s, order: 400 + i, createdAtMs: 0 }))
      ];
    }
 
@@ -1944,6 +1949,9 @@
      }
      if (ver < 4) {
        V4_SPOTS.forEach(({ id, ...s }, i) => batch.set(doc(col('spots'), id), { ...s, order: 300 + i, createdAtMs: 0 }));
+     }
+     if (ver < 5) {
+       V5_SPOTS.forEach(({ id, ...s }, i) => batch.set(doc(col('spots'), id), { ...s, order: 400 + i, createdAtMs: 0 }));
      }
      batch.update(roomRef(), { seedVersion: SEED_VERSION });
      batch.commit().catch(onErr).finally(() => { seedingV2 = false; });
@@ -2018,6 +2026,7 @@
        ${spot.desc ? `<p class="text-xs text-capybara leading-relaxed font-bold border-t border-b border-dashed border-capybara/20 py-2">${esc(spot.desc)}</p>` : ''}
        <div class="space-y-2 pt-1">
          ${spot.addr ? `<p class="text-[11px] text-capybara font-bold flex items-center gap-1"><i class="fa-solid fa-location-dot text-akaushi"></i> ${esc(spot.addr)}</p>` : ''}
+         ${safeUrl(spot.reserveUrl) ? `<a href="${esc(safeUrl(spot.reserveUrl))}" target="_blank" rel="noopener" class="hand-pill w-full py-1.5 bg-akaushi text-white font-bold text-xs flex items-center justify-center gap-1"><i class="fa-regular fa-calendar-check"></i> 線上預約 <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>` : ''}
          <div class="flex gap-2">
            <button data-action="map" data-q="${esc(spot.name)}" class="hand-pill flex-1 py-1.5 bg-matcha text-white font-bold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-map-location-dot"></i> Google 地圖</button>
            <button data-action="copy-addr" data-text="${esc(spot.addr || spot.name)}" class="hand-pill flex-1 py-1.5 bg-white text-ink font-bold text-xs flex items-center justify-center gap-1"><i class="fa-solid fa-copy"></i> 複製地址</button>
@@ -2078,6 +2087,7 @@
        createdAtMs: old?.createdAtMs ?? Date.now(),
        updatedBy: uid
      };
+     if (old?.reserveUrl) data.reserveUrl = old.reserveUrl;  // 編輯時保留預約連結
      if (!data.name || !data.time || !daysData[data.day]) return showToast('請填寫景點名稱與時間');
      setDoc(doc(col('spots'), id), data).catch(onErr);
      closeModal('spotModal');
