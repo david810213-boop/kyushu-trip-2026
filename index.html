@@ -2780,9 +2780,9 @@
            ${x.price ? `<p class="text-[10px] font-black text-akaushi font-mono">${esc(x.price)}</p>` : ''}
            ${x.note ? `<p class="text-[10px] font-bold text-capybara">${esc(x.note)}</p>` : ''}
            ${x.orderCard ? `<button data-action="order-card" class="mt-1 hand-pill px-2.5 py-0.5 bg-[#1E3932] text-white text-[10px] font-bold"><i class="fa-solid fa-mug-hot"></i> 點餐卡</button>` : ''}
+           ${x.cat === 'fashion' ? `<button data-action="map" data-q="${esc(x.name + ' 福岡')}" class="mt-1 hand-pill px-2.5 py-0.5 bg-matcha text-white text-[10px] font-bold inline-flex items-center gap-1"><i class="fa-solid fa-map-location-dot"></i> Google 地圖</button>` : ''}
          </div>
          <div class="flex flex-col gap-2 items-center flex-shrink-0 text-capybara text-[11px]">
-           ${x.cat === 'fashion' ? `<button data-action="map" data-q="${esc(x.name + ' 福岡')}" aria-label="地圖"><i class="fa-solid fa-map-location-dot"></i></button>` : ''}
            ${x.createdBy ? `<button data-action="shop-del" data-id="${esc(x.id)}" aria-label="刪除"><i class="fa-solid fa-trash-can"></i></button>` : ''}
          </div>
        </div>`;
