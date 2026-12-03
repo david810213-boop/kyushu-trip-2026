@@ -1891,7 +1891,7 @@
     { id: 'v4_d2_0', day: 2, time: '16:30', name: '博多站前聖誕市集', tag: '聖誕市集', svg: '#sketch-xmas', desc: '九州最大聖誕市集，11/7–12/25；平日 16:00–23:00。運河城走路約 10 分鐘。先逛、喝杯熱紅酒，別吃太飽（18:00 要吃かわ屋）；馬克杯可帶回家。17:45 走去祇園約 10 分鐘。', addr: '福岡市博多區博多站中央街 1-1（JR 博多站前廣場）' },
     { id: 'v4_d3_0', day: 3, time: '18:15', name: '天神聖誕市集（市役所・天神中央公園）', tag: '聖誕市集', svg: '#sketch-xmas', desc: '祇園站搭地鐵 2 站到天神站，出站就是市役所會場。順路往東逛：市役所西側廣場（平日 17:00–23:00）→ 天神中央公園「光之森」（走路 5 分鐘）→ 貴賓館前 FESTA de SANTA（17:00–22:00）。', addr: '福岡市中央區天神 1-8-1（福岡市役所西側廣場）' },
     { id: 'v4_d3_1', day: 3, time: '19:45', name: '中洲屋台', tag: '屋台', svg: '#sketch-ramen', desc: '從貴賓館走福博相會橋過河約 5 分鐘。約 18:00 開到深夜，大雨強風會休息。一攤約 8–12 個位子，6 人建議分兩攤；帶現金、每人至少點一樣。新手推薦：たけちゃんfr司（清流公園，無座位費、可刷卡）、博多屋台 繋々（無座位費、有外語服務）。結束搭計程車回民宿約 10 分鐘。', addr: '福岡市博多區中洲 1（那珂川沿岸）' },
-    { id: 'v4_d5_0', day: 5, time: '17:00', name: '熊本花畑廣場聖誕市集', tag: '聖誕市集', svg: '#sketch-xmas', desc: '12/2–12/25；平日 16:00–22:00。就在 OMO5 旁邊，入住後走過去即可，可順便吃晚餐。', addr: '熊本市中央區花畑町 7-7（花畑廣場）' },
+    { id: 'v4_d5_0', day: 5, time: '18:30', name: '熊本花畑廣場聖誕市集', tag: '聖誕市集', svg: '#sketch-xmas', desc: '12/2–12/25；平日 16:00–22:00。入住後先在飯店休息、整理行李，天黑後燈飾比較漂亮再出門；就在 OMO5 旁邊，走路約 3 分鐘，可順便吃晚餐。', addr: '熊本市中央區花畑町 7-7（花畑廣場）' },
     { id: 'v4_d7_0', day: 7, time: '11:00', name: '熊本站聖誕市集', tag: '聖誕市集', svg: '#sketch-xmas', desc: '熊本站白川口アミュひろば，11/20–12/25；週末 11:00–21:00（12/7、12/8 休）。逛完 AMU Plaza 直接走出站即可。', addr: '熊本市西區春日 2-7（熊本站白川口）' }
   ];
   // 第 5 版：D3 早餐 炉端ノいとおかし（2026/12/1 查證）
@@ -1987,6 +1987,8 @@
        daysData[5].spots.forEach((x, i) => batch.set(doc(col('spots'), `d5_${i}`), { ...x, day: 5, order: i }, { merge: true }));
        const aso = V2_SPOTS.find(x => x.id === 'v2_d5_0');
        batch.set(doc(col('spots'), 'v2_d5_0'), { time: aso.time, desc: aso.desc }, { merge: true });
+       const xm = V4_SPOTS.find(x => x.id === 'v4_d5_0');
+       batch.set(doc(col('spots'), 'v4_d5_0'), { time: xm.time, desc: xm.desc }, { merge: true });
      }
      batch.update(roomRef(), { seedVersion: SEED_VERSION });
      batch.commit().catch(onErr).finally(() => { seedingV2 = false; });
