@@ -642,6 +642,13 @@
          <b class="text-akaushi font-black">新制最大改變：</b>
          <p class="text-ink font-bold leading-relaxed">購物時先付含稅價格，離境完成海關確認後，才由店家或退款業者退還消費稅相當金額。</p>
        </div>
+       <div class="p-3 bg-white rounded-xl border-2 border-handBorder text-xs space-y-1.5">
+         <b class="text-akaushi font-black"><i class="fa-solid fa-triangle-exclamation"></i> 容易踩雷的地方</b>
+         <p class="text-ink font-bold leading-relaxed">・要在日本吃掉、用掉的東西，不要跟退稅品結在同一張單：同一張單少一樣帶出境，可能整張都不能退。</p>
+         <p class="text-ink font-bold leading-relaxed">・退款選信用卡時，手機要能收簡訊驗證碼（用 eSIM 的人先確認）；退款約幾天到幾週入帳。</p>
+         <p class="text-ink font-bold leading-relaxed">・超過 100ml 的液體（化妝水、酒）要放托運行李；先去 Kiosk 確認完再托運。</p>
+         <p class="text-ink font-bold leading-relaxed">・購物日起 90 天內要辦海關確認；收據和購買紀錄留到退款入帳為止。</p>
+       </div>
      </div>
 
      <div class="hand-card p-4 bg-paperCard space-y-3">
@@ -753,7 +760,7 @@
          <p><b>JPrefund</b>：3COINS、Fancl　<b>Planet</b>：AEON</p>
          <p class="text-capybara">退稅公司由店家決定、旅客不能選；在熊本機場確認後，依購物時登記的信用卡、App 或銀行帳戶退款。</p>
        </div>
-       <p class="text-[10px] text-capybara">※ 2026/11/30 查證。各店手續費比較、優惠券與刷卡攻略在「美食購物 → 購物」。</p>
+       <p class="text-[10px] text-capybara">※ 2026/12/7 查證。各店手續費比較、優惠券與刷卡攻略在「美食購物 → 購物」。</p>
      </div>
    </section>
 
@@ -863,7 +870,7 @@
        <p class="text-[11px] text-capybara font-bold">2026/11/1 起新制：結帳先付含稅價，出境時海關確認後才退款，退款會扣掉下列手續費（佔未稅價）。</p>
        <div id="taxFeeList" class="space-y-1.5"></div>
        <button id="taxFeeMore" onclick="toggleTaxFees()" class="w-full hand-pill py-1 bg-white text-ink text-[11px] font-bold"></button>
-       <p class="text-[10px] text-capybara">※ 2026/11/30 依新制查證，各店手續費與 11/28 相同。機場領現金另加約 1–1.1%（熊本機場沒有此服務）。「未公布」請結帳前先問；各店可能隨時調整。優惠券與刷卡攻略在上方。</p>
+       <p class="text-[10px] text-capybara">※ 2026/12/7 依新制查證：SUGI 藥局改為 0%，其他各店與 11/30 相同。機場領現金另加約 1–1.1%（熊本機場沒有此服務）。「未公布」請結帳前先問；各店可能隨時調整。優惠券與刷卡攻略在上方。</p>
      </div>
      </div>
    </section>
@@ -2454,7 +2461,7 @@
      ['fa-building', '岩田屋・大丸', '見下方各店推薦；百貨手續費 2.3%，同一天集中買']
    ];
 
-   // ===== 購物優惠券與退稅手續費（2026/11/30 依退稅新制查證，適用 12/7–14） =====
+   // ===== 購物優惠券與退稅手續費（2026/12/7 依退稅新制查證，適用 12/7–14） =====
    const UNIOPEN = ['中信 uniopen', '11%', '每月前約 NT$6,250；可再疊 Mastercard Travel Rewards'];
    const COUPONS = [
      { name: '唐吉訶德 Don Quijote', platform: 'J-TaxRefund', area: '天神・中洲・熊本市區', cat: '綜合藥妝・零食', fee: '0%', feeNote: '店家吸收；機場領現金另計',
@@ -2498,6 +2505,7 @@
      { brands: '唐吉訶德', cat: '藥妝・零食', fee: '0%', stars: 5, note: 'J-TaxRefund，店家吸收' },
      { brands: 'Bic Camera', cat: '家電・藥妝', fee: '0%', stars: 5, note: 'J-TaxRefund，活動期間' },
      { brands: '鶴羽藥妝', cat: '藥妝連鎖', fee: '0%', stars: 5, note: 'J-TaxRefund，店家吸收' },
+     { brands: 'SUGI 藥局', cat: '藥妝連鎖', fee: '0%', stars: 5, note: 'Global Blue，店家吸收（12/5 更新）' },
      { brands: '札幌藥妝', cat: '藥妝連鎖', fee: '0%', stars: 5, note: 'J-TaxRefund；收 1% 但結帳直接折 1%' },
      { brands: '松本清・Cocokara Fine', cat: '藥妝連鎖', fee: '約 0.33%', stars: 4, note: 'J-TaxRefund' },
      { brands: 'UNIQLO・GU', cat: '平價服飾', fee: '約 1%', stars: 5, note: 'J-TaxRefund；UNIQLO 扣退稅額 10%' },
@@ -2506,7 +2514,6 @@
      { brands: 'ABC-MART', cat: '鞋店', fee: '1.5%', stars: 4, note: 'J-TaxRefund' },
      { brands: 'LaLaport 福岡', cat: '購物商場', fee: '1.5%', stars: 4, note: 'PIE VAT' },
      { brands: 'AEON Mall', cat: '購物商場', fee: '1.5%', stars: 4, note: 'Planet；外國旅客 5% 券不適用九州' },
-     { brands: 'SUGI 藥局', cat: '藥妝連鎖', fee: '1.6%', stars: 4, note: 'Global Blue' },
      { brands: '大丸福岡天神・博多阪急', cat: '百貨公司', fee: '最高 2.3%', stars: 3, note: 'Global Blue；同一家集中買' },
      { brands: 'AMU Plaza 博多', cat: '購物商場', fee: '2.3%', stars: 3, note: 'Global Blue' },
      { brands: 'Yodobashi Camera', cat: '3C 家電', fee: '2.3%', stars: 3, note: 'Global Blue' },
